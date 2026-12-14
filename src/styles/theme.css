@@ -1,0 +1,121 @@
+/* fotonVR Design System Tokens & Utilities */
+:root {
+  --bg-deep: #080A0E;
+  --bg-charcoal: #11151C;
+  --bg-grey: #1D232D;
+  --text-white: #F8FAFC;
+  --accent-orange: #FF782E;
+  --accent-blue: #52B8FF;
+  --accent-violet: #9C7BFF;
+
+  --font-display: 'Sora', 'Space Grotesk', system-ui, sans-serif;
+  --font-heading: 'Space Grotesk', 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter', 'Manrope', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-deep);
+    color: var(--text-white);
+    font-family: var(--font-body);
+  }
+
+  body {
+    background-color: var(--bg-deep);
+    color: var(--text-white);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Cinematic gradient meshes & optical glow */
+.vr-glow-orange {
+  box-shadow: 0 0 40px -10px rgba(255, 120, 46, 0.45);
+}
+
+.vr-glow-blue {
+  box-shadow: 0 0 50px -12px rgba(82, 184, 255, 0.4);
+}
+
+.vr-glow-violet {
+  box-shadow: 0 0 60px -12px rgba(156, 123, 255, 0.35);
+}
+
+.glass-surface {
+  background: rgba(17, 21, 28, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(248, 250, 252, 0.08);
+  transform: translateZ(0);
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(29, 35, 45, 0.62), rgba(17, 21, 28, 0.88));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(248, 250, 252, 0.08);
+  transform: translateZ(0);
+}
+
+.gpu-layer {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.text-gradient-vr {
+  background: linear-gradient(120deg, #F8FAFC 15%, #52B8FF 58%, #9C7BFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-orange {
+  background: linear-gradient(120deg, #FF782E 0%, #FFB084 55%, #F8FAFC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Presentation mode typography & contrast boost for large projector / classroom screens */
+body.presentation-mode {
+  font-size: 112%;
+}
+
+body.presentation-mode .presentation-scale-heading {
+  letter-spacing: -0.02em;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080A0E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1D232D;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF782E;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
